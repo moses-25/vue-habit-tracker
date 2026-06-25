@@ -31,7 +31,7 @@ const addHabit = (habit) => {
 };
 
 const toggleHabit = (id) => {
-    
+
     const habit = habits.value.find(item => item.id === id);
 
     habit.completed = !habit.completed;
@@ -46,3 +46,34 @@ const pending = computed(() => total.value - completed.value);
 watch(habits, () => { console.log("habits updated"); }, { deep: true });
 
 </script>
+
+<template>
+
+    <div class="container">
+
+        <header class="hero">
+
+            <h1>smart habits Tracker</h1>
+            <p>Build better habits everyday</p>
+        </header>
+        <section class="stats-grid">
+
+            <StatsCard title="Total" :value="total" />
+            <StatsCard title="Completed" :value="completed" />
+            <StatsCard title="Pending" :value="pending" />
+
+        </section>
+
+        <HabitForm @create="addHabit" />
+
+        <section class="habit-grid">
+
+        <HabitCard
+            v-for="habit in habits"
+            :key="habit.id"
+            :habit="habit"
+            @toggle="toggleHabit"
+        />
+        </section>
+    </div>
+</template>
