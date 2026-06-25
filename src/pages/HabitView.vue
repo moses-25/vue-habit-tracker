@@ -5,7 +5,8 @@ import { ref, computed, watch } from "vue";
 import HabitCard from "../components/HabitCard.vue";
 import HabitForm from "../components/HabitForm.vue";
 import StatsCard from "../components/StatsCard.vue";
-
+// import the page css styles
+import "../styles/HabitView.css";
 // Define the variable reference (data type)
 const habits = ref(
     [
@@ -54,6 +55,7 @@ watch(habits, () => { console.log("habits updated"); }, { deep: true });
         <header class="hero">
 
             <h1>smart habits Tracker</h1>
+
             <p>Build better habits everyday</p>
         </header>
         <section class="stats-grid">
