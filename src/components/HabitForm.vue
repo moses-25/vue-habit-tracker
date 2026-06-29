@@ -2,6 +2,8 @@
 
 import { reactive } from 'vue';
 
+const emit = defineEmits(["create"]);
+
 const form = reactive({
     name: "",
     category: "Health",
